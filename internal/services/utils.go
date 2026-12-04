@@ -10,7 +10,7 @@ func IsCompleted(task models.Tasks) bool{
 }
 
 func NextID(tasks []models.Tasks) int {
-	next := tasks[0].ID
+	next := 0
 
 	for _, task := range tasks{
 		if task.ID > next{
@@ -29,4 +29,14 @@ func SequenceID(tasks []models.Tasks) []models.Tasks{
 	}
 
 	return newTasks
+}
+
+func CountTasks (tasks []models.Tasks) int{
+	counter := 0
+
+	for i := range tasks{
+		counter += i+1
+	}
+
+	return counter
 }

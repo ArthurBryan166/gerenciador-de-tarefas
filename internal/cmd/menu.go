@@ -11,7 +11,7 @@ func Welcome(){
 func Menu() (int, error){
 	var option int
 
-	fmt.Printf("1 - Add asks\n2 - List taks\n3 - Mark as done\n4 - Delete a task0 - Quit\n>> ")
+	fmt.Printf("1 - Add a new task\n2 - List taks\n3 - Mark as done\n4 - Delete a task\n0 - Quit\n>> ")
 	_, err := fmt.Scanf("%d", &option)
 
 	if err != nil{

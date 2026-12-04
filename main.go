@@ -1,13 +1,16 @@
 package main
 
 import (
+	"fmt"
 	"log"
 
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/cmd"
+	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/models"
+	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/repositories"
 )
 
 func main(){
-	var option int
+	option := 1
 
 	cmd.Welcome()
 
@@ -23,10 +26,36 @@ func main(){
 
 		switch option{
 		case 1:
+			newTask, err := repositories.AddTask()
+			if err != nil{
+				log.Fatal(err)
+			}
+			models.AppTasks = append(models.AppTasks, newTask)
 		case 2:
+			repositories.ListTasks()
 		case 3:
-		case 4:
+			var id int
 
+			fmt.Print("What task do you want to mark as done? [ID]\n>> ")
+			if _, err := fmt.Scanf("%d",  &id); err != nil{
+				log.Fatal(err)
+			}
+
+			err := repositories.CompleteTask(&models.AppTasks[id-1])
+			if err != nil{
+				fmt.Print(err, "\n")
+			}
+		case 4:
+			var id int
+
+			fmt.Print("What task do you want to delete? [ID]\n>> ")
+			if _, err := fmt.Scanf("%d",  &id); err != nil{
+				log.Fatal(err)
+			}
+
+			newTasks := repositories.DeleteTask(models.AppTasks, id)
+			
+			models.AppTasks = newTasks
 		}
 	}
 }
