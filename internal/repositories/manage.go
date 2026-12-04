@@ -3,6 +3,7 @@ package repositories
 import (
 	"fmt"
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/models"
+	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/services"
 )
 
 func AddTask() (models.Tasks, error){
@@ -43,4 +44,13 @@ func ListTasks(){
 		task.Task,
 		)
 	}
+}
+
+func CompleteTask(task *models.Tasks) error{
+	if !services.IsCompleted(*task){
+		task.Completed = true
+		return nil
+	}
+
+	return fmt.Errorf("the taks was already complete")
 }

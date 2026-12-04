@@ -3,16 +3,16 @@ package main
 import (
 	"log"
 
-	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/utils"
+	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/cmd"
 )
 
 func main(){
 	var option int
 
-	utils.Welcome()
+	cmd.Welcome()
 
 	for option != 0{
-		option, errMenu := utils.Menu()
+		option, errMenu := cmd.Menu()
 		if errMenu != nil{
 			log.Fatal(errMenu)
 		}
