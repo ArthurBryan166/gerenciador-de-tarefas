@@ -5,15 +5,21 @@ import (
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/models"
 )
 
-func AddTask() models.Tasks{
+func AddTask() (models.Tasks, error){
 	var title string
 	var task string
 
 	fmt.Print("What is the title of your new task?\n>> ")
-	fmt.Scan(title)
+	_, err := fmt.Scan(title)
+	if err != nil{
+		return models.Tasks{}, err
+	}
 
 	fmt.Print("Write your new task\n>> ")
-	fmt.Scan(task)
+	_, err = fmt.Scan(task)
+	if err != nil{
+		return models.Tasks{}, err
+	}
 
 	newTask := models.Tasks{
 		Title: title,
@@ -21,5 +27,5 @@ func AddTask() models.Tasks{
 		Completed: false,
 	}
 
-	return newTask
+	return newTask, nil
 }
