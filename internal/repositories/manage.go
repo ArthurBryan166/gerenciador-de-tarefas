@@ -29,3 +29,18 @@ func AddTask() (models.Tasks, error){
 
 	return newTask, nil
 }
+
+func ListTasks(){
+	for _, task := range models.AppTasks{
+		fmt.Printf("Title: %s\nCompleted?: %sTask:\n%s\n\n",
+		task.Title,
+		func(completed bool) string{
+			if completed{
+				return "Yes"
+			}
+			return "No"
+		}(task.Completed),
+		task.Task,
+		)
+	}
+}

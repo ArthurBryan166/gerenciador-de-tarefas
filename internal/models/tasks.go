@@ -5,3 +5,5 @@ type Tasks struct{
 	Task string
 	Completed bool
 }
+
+var AppTasks []Tasks
