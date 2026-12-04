@@ -28,13 +28,16 @@ func AddTask() (models.Tasks, error){
 		Completed: false,
 	}
 
+	newTask.ID = services.NextID(models.AppTasks)
+
 	return newTask, nil
 }
 
 func ListTasks(){
 	for _, task := range models.AppTasks{
-		fmt.Printf("Title: %s\nCompleted?: %sTask:\n%s\n\n",
+		fmt.Printf("Title: %s - ID: %d\nCompleted?: %sTask:\n%s\n\n",
 		task.Title,
+		task.ID,
 		func(completed bool) string{
 			if completed{
 				return "Yes"
@@ -53,4 +56,12 @@ func CompleteTask(task *models.Tasks) error{
 	}
 
 	return fmt.Errorf("the taks was already complete")
+}
+
+func DeleteTask(tasks []models.Tasks, id int) []models.Tasks{
+	newTasks := tasks
+	newTasks = append(tasks[:id-2], tasks[id-1:]...)
+	newTasks = services.SequenceID(newTasks)
+
+	return newTasks
 }
