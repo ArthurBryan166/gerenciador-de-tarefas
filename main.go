@@ -3,7 +3,8 @@ package main
 import (
 	"fmt"
 	"log"
-
+	"encoding/json"
+	"os"
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/cmd"
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/models"
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/repositories"
@@ -11,6 +12,30 @@ import (
 )
 
 func main(){
+	defer func(){
+		tasksJSON, err := json.MarshalIndent(models.AppTasks, "", "\t")
+		if err != nil{
+			log.Fatal(err)
+		}
+
+		err = os.WriteFile("tasks.json", tasksJSON, 0644)
+		if err != nil {
+			log.Fatal(err)
+		}
+	}()
+
+	arquivoJSON, err := os.ReadFile("tasks.json")
+	if err != nil{
+		log.Fatal(err)
+	}
+
+	if len(arquivoJSON) > 0{
+		err = json.Unmarshal(arquivoJSON, &models.AppTasks)
+		if err != nil{
+			log.Fatal(err)
+		}
+	}
+
 	option := 1
 
 	cmd.Welcome()
