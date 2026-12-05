@@ -7,6 +7,7 @@ import (
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/cmd"
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/models"
 	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/repositories"
+	"github.com/ArthurBryan166/gerenciador-de-tarefas/internal/services"
 )
 
 func main(){
@@ -41,6 +42,11 @@ func main(){
 				log.Fatal(err)
 			}
 
+			if !services.ExistIndex(models.AppTasks, id-1){
+				fmt.Printf("Does not exist this id: %d\n\n", id)
+				continue
+			}
+
 			err := repositories.CompleteTask(&models.AppTasks[id-1])
 			if err != nil{
 				fmt.Print(err, "\n")
@@ -51,6 +57,11 @@ func main(){
 			fmt.Print("What task do you want to delete? [ID]\n>> ")
 			if _, err := fmt.Scanf("%d",  &id); err != nil{
 				log.Fatal(err)
+			}
+
+			if !services.ExistIndex(models.AppTasks, id-1){
+				fmt.Printf("Does not exist this id: %d\n\n", id)
+				continue
 			}
 
 			newTasks := repositories.DeleteTask(models.AppTasks, id)

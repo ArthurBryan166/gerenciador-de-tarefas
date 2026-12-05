@@ -31,12 +31,19 @@ func SequenceID(tasks []models.Tasks) []models.Tasks{
 	return newTasks
 }
 
-func CountTasks (tasks []models.Tasks) int{
+func CountTasks(tasks []models.Tasks) int{
 	counter := 0
 
-	for i := range tasks{
-		counter += i+1
+	for range tasks{
+		counter++
 	}
 
 	return counter
+}
+
+func ExistIndex(tasks []models.Tasks, index int) bool {
+	if index < CountTasks(tasks){
+		return true
+	}
+	return false
 }
